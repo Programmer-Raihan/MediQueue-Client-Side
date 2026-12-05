@@ -1,34 +1,48 @@
+import React from 'react';
 import Image from 'next/image';
-import React from 'react'
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from './ui/card';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from './ui/card';
 import { Button } from './ui/button';
-import TutorFilters from './TutorFilters';
+import Link from 'next/link';
 
-const fetchCourses = async () => {
-
-  const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/tutors`)
-  const data = await res.json()
-  return data || [];
-}
-export default async function TutorPage() {
-  const tutors = await fetchCourses()
-  console.log(tutors)
-
+export default function TutorCard({ tutor }) {
   return (
+    <Card className="overflow-hidden">
+      <div className="relative w-full h-52">
+        <Image
+          src={tutor.photo}
+          alt={tutor.tutorName}
+          fill
+          className="object-cover"
+        />
+      </div>
 
-    <div className="max-w-6xl mx-auto px-4 py-10">
-      <h1 className="text-3xl font-bold text-center mb-3">
-        All Tutors
-      </h1>
+      <CardHeader>
+        <CardTitle>{tutor.tutorName}</CardTitle>
+        <CardDescription>{tutor.category}</CardDescription>
+      </CardHeader>
 
-      <p className="text-center mb-8">
-        Total Tutors: {tutors.length}
-      </p>
-      <TutorFilters tutors={tutors}/>
+      <CardContent className="space-y-2">
+        <p><strong>Available:</strong> {tutor.availableSchedule}</p>
+        <p><strong>Fee:</strong> ৳{tutor.hourlyFee}/hr</p>
+        <p><strong>Location:</strong> {tutor.location}</p>
+        <p><strong>Teaching Mode:</strong> {tutor.teachingMode}</p>
+      </CardContent>
 
-      
-    </div>
-
-
-  )
+     
+      <CardFooter>
+  <Button asChild className="w-full bg-blue-800 hover:bg-blue-600">
+    <Link href={`/tutors/${tutor._id}`}>
+      Book Session
+    </Link>
+  </Button>
+</CardFooter>
+    </Card>
+  );
 }

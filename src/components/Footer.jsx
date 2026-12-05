@@ -57,30 +57,30 @@ export default function Footer() {
                             <Link href="/twitter.com"><FaSquareXTwitter />
 
 
-                            
+
                             </Link>
-                            </li>
+                        </li>
                         <li>
                             <Link href="/facbook.com"><FaFacebook />
-</Link>
-                            
-                            </li>
+                            </Link>
+
+                        </li>
                         <li>
                             <Link href="/instagram.xom"><FaInstagramSquare />
 
-                            
+
                             </Link>
-                            </li>
+                        </li>
                         <li>
 
                             <Link href="/linkedin.com"><FaLinkedin />
-</Link>
-                            </li>
-                    
+                            </Link>
+                        </li>
+
                     </ul>
                 </div>
             </footer>
-            <p className='text-white text-center'>&copy; 2026 MediQueue. All rights reserved.</p>
+            <p className='text-white/70 text-center'>&copy; 2026 MediQueue. All rights reserved.</p>
         </div>
     )
 }
