@@ -16,6 +16,7 @@ import {
 import toast from "react-hot-toast";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Eye, EyeOff } from "lucide-react";
+import Image from "next/image";
 
 
 export default function LoginPage() {
@@ -76,7 +77,13 @@ export default function LoginPage() {
     }
   };
 
+  const handleGoogleLogin = async () => {
+    await authClient.signIn.social({
+      provider: "google",
+      callbackURL: redirectTo,
 
+    });
+  }
 
   return (
     <div className="min-h-[80vh] flex items-center justify-center px-4 py-10">
@@ -133,7 +140,7 @@ export default function LoginPage() {
               </Link>
             </div>
 
-          
+
             <Button
               type="submit"
               className="w-full"
@@ -147,16 +154,21 @@ export default function LoginPage() {
             OR
           </div>
 
-          {/* <Button
-            variant="outline"
-            className="w-full"
-            type="button"
+          <Button
             onClick={handleGoogleLogin}
-            disabled={googleLoading}
-          >
-            {googleLoading ? "Connecting..." : "Continue with Google"}
-          </Button> */}
+            variant="outline"
 
+            className="w-full h-12 font-bold rounded-2xl border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors gap-3"
+          >
+            <Image
+              width={20}
+              height={20}
+              src="https://www.google.com/favicon.ico"
+              className="w-5 h-5"
+              alt="Google"
+            />
+            Sign in with Google
+          </Button>
           <p className="mt-5 text-center text-sm">
             Don't have an account?{" "}
             <Link href="/register" className="text-blue-600 font-medium">
