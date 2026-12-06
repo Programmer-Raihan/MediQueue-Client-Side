@@ -1,13 +1,44 @@
+"use client"
+import { use, useEffect, useState } from "react";
 import { Button } from '@/components/ui/button';
 import { tutorDetails } from '@/lib/api';
 import Image from 'next/image';
 import React from 'react'
 
-export default async function TutorDeatailsPage({ params }) {
-  const { id } = await params;
-  const tutor = await tutorDetails(id)
-  console.log(tutor)
+export default function TutorDetailsPage({ params }) {
+  const { id } = use(params);
 
+  const [tutor, setTutor] = useState(null);
+  const [loading, setLoading] = useState(true);
+    useEffect(() => {
+    const fetchTutor = async () => {
+      try {
+        const token = localStorage.getItem("token");
+
+        if (!token) {
+          throw new Error("JWT token not found");
+        }
+
+        const data = await tutorDetails(id, token);
+        setTutor(data);
+
+      } catch (error) {
+        console.error(error.message);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchTutor();
+  }, [id]);
+
+    if (loading) {
+    return <p className="text-center py-10">Loading tutor details...</p>;
+  }
+
+  if (!tutor) {
+    return <p className="text-center py-10">Tutor not found.</p>;
+  }
 
 
 

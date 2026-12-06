@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { signIn } from "@/lib/auth-client";
+import { authClient, signIn } from "@/lib/auth-client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -14,7 +14,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import toast from "react-hot-toast";
-import { error } from "better-auth/api";
+import { useRouter, useSearchParams } from "next/navigation";
 import { Eye, EyeOff } from "lucide-react";
 
 
@@ -23,6 +23,15 @@ export default function LoginPage() {
 
   const [loading, setLoading] = useState(false);
 
+  const searchParams = useSearchParams();
+  const router = useRouter();
+
+  const callbackUrl = searchParams.get("callbackUrl");
+
+  const redirectTo =
+    callbackUrl?.startsWith("/") && !callbackUrl.startsWith("//")
+      ? callbackUrl
+      : "/";
 
   const handleLogin = async (e) => {
     e.preventDefault();
@@ -33,24 +42,34 @@ export default function LoginPage() {
     setLoading(true);
 
     try {
-      const { error } = await signIn.email({
+      // Step 1: Login
+      const { error: loginError } = await signIn.email({
         email,
         password,
-        callbackURL: "/",
       });
 
-      // const{data:session}= await authClient.token()
-      // console.log(session)
-
-      if (error) {
-        toast.error(error.message || "Login failed.");
+      if (loginError) {
+        toast.error(loginError.message || "Login failed.");
         return;
       }
 
+      // Step 2: Generate JWT
+      const { data: tokenData, error: tokenError } =
+        await authClient.token();
+
+      if (tokenError || !tokenData?.token) {
+        toast.error("Login successful, but JWT generation failed.");
+        return;
+      }
+
+      // Step 3: Store JWT
+      localStorage.setItem("token", tokenData.token);
+
+      // Step 4: Redirect
       toast.success("Login successful!");
+      router.push(redirectTo);
 
-
-    } catch {
+    } catch (err) {
       toast.error("Something went wrong. Please try again.");
     } finally {
       setLoading(false);
@@ -114,10 +133,7 @@ export default function LoginPage() {
               </Link>
             </div>
 
-            {error && (
-              <p className="text-sm text-red-500">{error}</p>
-            )}
-
+          
             <Button
               type="submit"
               className="w-full"

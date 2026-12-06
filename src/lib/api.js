@@ -12,10 +12,23 @@ export const featuredTutors = async () => {
   return data || [];
 }
 
-export const tutorDetails = async (id) => {
-  const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/tutors/${id}`)
+export const tutorDetails = async (id, token) => {
+  const res = await fetch(
+    `${process.env.NEXT_PUBLIC_API_URL}/tutors/${id}`,
+    {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    }
+  );
+
   if (!res.ok) {
-    throw new Error('Failed to fetch tutors, try again later')
+    const errorData = await res.json();
+
+    throw new Error(
+      `Status: ${res.status} - ${errorData.message || "Unknown error"}`
+    );
   }
-  return res.json()
-}
+
+  return res.json();
+};
