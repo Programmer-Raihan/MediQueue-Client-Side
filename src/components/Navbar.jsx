@@ -4,9 +4,11 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { GraduationCap, Menu, X, ChevronDown } from "lucide-react";
+import { GraduationCap, Menu, X, ChevronDown, Fullscreen } from "lucide-react";
 import { authClient, useSession } from "@/lib/auth-client";
 import toast from "react-hot-toast";
+import Image from "next/image";
+import { clearAuthToken } from "@/lib/auth-token";
 
 export default function Navbar() {
   const router = useRouter();
@@ -26,7 +28,7 @@ export default function Navbar() {
       toast.error("Logout failed.");
       return;
     }
-
+    clearAuthToken();
     await refetch();
 
     setIsProfileOpen(false);
@@ -41,7 +43,6 @@ export default function Navbar() {
 
   const outlineLink =
     "inline-flex h-9 items-center justify-center rounded-md border px-4 py-2 text-sm font-medium hover:bg-accent";
-
   const profileMenu = (
     <div className="relative">
       <button
@@ -50,9 +51,11 @@ export default function Navbar() {
         className="flex items-center gap-2 rounded-md p-1 hover:bg-accent"
       >
         {user?.image ? (
-          <img
-            src={user.image}
+          <Image
+            src={user?.image}
             alt="Profile"
+            width={100}
+            height={100}
             className="h-9 w-9 rounded-full object-cover"
           />
         ) : (

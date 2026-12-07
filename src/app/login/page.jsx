@@ -17,6 +17,7 @@ import toast from "react-hot-toast";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Eye, EyeOff } from "lucide-react";
 import Image from "next/image";
+import { getAuthToken } from "@/lib/auth-token";
 
 
 export default function LoginPage() {
@@ -43,7 +44,6 @@ export default function LoginPage() {
     setLoading(true);
 
     try {
-      // Step 1: Login
       const { error: loginError } = await signIn.email({
         email,
         password,
@@ -54,19 +54,8 @@ export default function LoginPage() {
         return;
       }
 
-      // Step 2: Generate JWT
-      const { data: tokenData, error: tokenError } =
-        await authClient.token();
+      await getAuthToken({ forceRefresh: true });
 
-      if (tokenError || !tokenData?.token) {
-        toast.error("Login successful, but JWT generation failed.");
-        return;
-      }
-
-      // Step 3: Store JWT
-      localStorage.setItem("token", tokenData.token);
-
-      // Step 4: Redirect
       toast.success("Login successful!");
       router.push(redirectTo);
 

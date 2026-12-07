@@ -32,3 +32,41 @@ export const tutorDetails = async (id, token) => {
 
   return res.json();
 };
+
+export const createBooking = async (bookingData, token) => {
+  const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/bookings`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify(bookingData),
+  });
+
+  const data = await res.json();
+
+  if (!res.ok) {
+    throw new Error(data.message || "Failed to book session.");
+  }
+
+  return data;
+};
+
+export const getMyBookings = async (email, token) => {
+  const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/bookings?email=${email}`, {
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.message || "Failed to fetch bookings");
+  return data;
+};
+
+export const cancelBooking = async (bookingId, token) => {
+  const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/bookings/${bookingId}`, {
+    method: "PATCH",
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.message || "Failed to cancel booking");
+  return data;
+};
