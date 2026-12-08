@@ -70,3 +70,23 @@ export const cancelBooking = async (bookingId, token) => {
   if (!res.ok) throw new Error(data.message || "Failed to cancel booking");
   return data;
 };
+
+//create tutor
+export const createTutor = async (tutorData, token) => {
+  const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/tutors`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify(tutorData),
+  });
+
+  const data = await res.json();
+
+  if (!res.ok) {
+    throw new Error(data.message || "Failed to add tutor.");
+  }
+
+  return data;
+};
