@@ -7,12 +7,12 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { createBooking, tutorDetails } from "@/lib/api";
-import { getAuthToken } from "@/lib/auth-token";
+import { fetchWithAutoRefresh, getAuthToken } from "@/lib/auth-token";
 import { useSession } from "@/lib/auth-client";
 
 export default function TutorDetailsPage({ params }) {
   const { id } = use(params);
-  const { data: session } = useSession();
+  const { data: session, isPending } = useSession();
 
   const [tutor, setTutor] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -23,18 +23,17 @@ export default function TutorDetailsPage({ params }) {
   const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
+    if (isPending) return;
+
     const fetchTutor = async () => {
       try {
-        const token = await getAuthToken();
-        if (!token) {
-          throw new Error("JWT token not found");
-        }
-
-        const data = await tutorDetails(id, token);
+        const data = await fetchWithAutoRefresh((token) =>
+          tutorDetails(id, token)
+        );
         setTutor(data);
       } catch (error) {
         console.error("Tutor fetch failed:", error);
-        toast.error("Unable to load tutor details.");
+        toast.error(error?.message || "Unable to load tutor details.");
         setTutor(null);
       } finally {
         setLoading(false);
@@ -42,7 +41,7 @@ export default function TutorDetailsPage({ params }) {
     };
 
     fetchTutor();
-  }, [id]);
+  }, [id, isPending]);
 
   const isBeforeStartDate = () => {
     if (!tutor?.sessionStartDate) return false;
@@ -103,8 +102,9 @@ export default function TutorDetailsPage({ params }) {
         status: "booked",
       };
 
-      const res = await createBooking(payload, token);
-
+      const res = await fetchWithAutoRefresh((token) =>
+        createBooking(payload, token)
+      );
       setTutor((prev) => ({
         ...prev,
         totalSlot:
@@ -204,7 +204,6 @@ export default function TutorDetailsPage({ params }) {
             </div>
           </div>
 
-          {/* Fully Booked Message when slot is 0 */}
           {slotCount <= 0 && (
             <p className="text-sm font-medium text-red-600 bg-red-50 border border-red-200 rounded-lg p-3">
               This session is fully booked. You can&apos;t join at the moment.

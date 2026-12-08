@@ -17,6 +17,7 @@ export async function getAuthToken({ forceRefresh = false } = {}) {
   const { data, error } = await authClient.token();
 
   if (error || !data?.token) {
+    localStorage.removeItem(TOKEN_KEY);
     throw new Error(error?.message || "Failed to retrieve JWT token");
   }
 
@@ -27,5 +28,18 @@ export async function getAuthToken({ forceRefresh = false } = {}) {
 export function clearAuthToken() {
   if (typeof window !== "undefined") {
     localStorage.removeItem(TOKEN_KEY);
+  }
+}
+
+export async function fetchWithAutoRefresh(requestFn) {
+  let token = await getAuthToken();
+  try {
+    return await requestFn(token);
+  } catch (err) {
+    if (String(err?.message || "").includes("401")) {
+      token = await getAuthToken({ forceRefresh: true });
+      return await requestFn(token);
+    }
+    throw err;
   }
 }
