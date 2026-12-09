@@ -90,3 +90,66 @@ export const createTutor = async (tutorData, token) => {
 
   return data;
 };
+
+
+export const getMyTutors = async (token) => {
+  const res = await fetch(
+    `${process.env.NEXT_PUBLIC_API_URL}/my-tutors`,
+    {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    }
+  );
+
+  const data = await res.json();
+
+  if (!res.ok) {
+    throw new Error(data.message || "Failed to fetch your tutors.");
+  }
+
+  return data;
+};
+
+
+export const updateTutor = async (tutorId, tutorData, token) => {
+  const res = await fetch(
+    `${process.env.NEXT_PUBLIC_API_URL}/tutors/${tutorId}`,
+    {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify(tutorData),
+    }
+  );
+
+  const data = await res.json();
+
+  if (!res.ok) {
+    throw new Error(data.message || "Failed to update tutor.");
+  }
+
+  return data;
+};
+
+export const deleteTutor = async (tutorId, token) => {
+  const res = await fetch(
+    `${process.env.NEXT_PUBLIC_API_URL}/tutors/${tutorId}`,
+    {
+      method: "DELETE",
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    }
+  );
+
+  const data = await res.json();
+
+  if (!res.ok) {
+    throw new Error(data.message || "Failed to delete tutor.");
+  }
+
+  return data;
+};

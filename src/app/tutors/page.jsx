@@ -15,7 +15,7 @@ export default async function TutorPage() {
         Total Tutors: {tutors.length}
       </p>
 
-      <TutorFilters tutors={tutors} />
+      <TutorFilters />
     </div>
   );
 }
