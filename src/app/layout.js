@@ -31,8 +31,10 @@ export default function RootLayout({ children }) {
         <main className="flex-1">
 
           {children}
+          <Toaster position="top-right" richColors />
+
         </main>
-        <Toaster/>
+        <Toaster />
         <Footer />
       </body>
     </html>

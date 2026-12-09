@@ -3,6 +3,8 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import { LoaderCircle } from "lucide-react";
+import LoadingSpinner from "./LoadingSpinner";
 
 import {
   getMyTutors,
@@ -188,11 +190,7 @@ export default function MyTutors() {
   };
 
   if (loading) {
-    return (
-      <div className="flex justify-center py-20">
-        <p className="text-muted-foreground">Loading tutors...</p>
-      </div>
-    );
+    return <LoadingSpinner text="Loading your tutors..." />;
   }
 
   if (error) {
@@ -375,7 +373,14 @@ export default function MyTutors() {
                 </Button>
 
                 <Button type="submit" disabled={updating}>
-                  {updating ? "Updating..." : "Save Changes"}
+                  {updating ? (
+                    <>
+                      <LoaderCircle className="mr-2 h-4 w-4 animate-spin" />
+                      Updating...
+                    </>
+                  ) : (
+                    "Save Changes"
+                  )}
                 </Button>
               </DialogFooter>
             </form>
@@ -417,7 +422,14 @@ export default function MyTutors() {
               disabled={deleting}
               className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
             >
-              {deleting ? "Deleting..." : "Delete"}
+              {deleting ? (
+                <>
+                  <LoaderCircle className="mr-2 h-4 w-4 animate-spin" />
+                  Deleting...
+                </>
+              ) : (
+                "Delete"
+              )}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

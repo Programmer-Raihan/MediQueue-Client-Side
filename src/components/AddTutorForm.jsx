@@ -1,15 +1,23 @@
+
 "use client";
+
 import { createTutor } from "@/lib/api";
 import { getAuthToken } from "@/lib/auth-token";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
+import { LoaderCircle } from "lucide-react";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 
 export default function AddTutorForm() {
-
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
@@ -41,22 +49,23 @@ export default function AddTutorForm() {
       };
 
       const token = await getAuthToken({ forceRefresh: true });
+
       if (!token) {
         throw new Error("Please login first.");
       }
 
       await createTutor(tutorData, token);
-      router.push("/my-tutors");
-
 
       setSuccess("Tutor profile created successfully!");
       form.reset();
+      router.push("/my-tutors");
     } catch (err) {
       setError(err.message || "Something went wrong.");
     } finally {
       setLoading(false);
     }
   };
+
   return (
     <main className="max-w-3xl mx-auto px-4 py-10">
       <Card>
@@ -209,13 +218,20 @@ export default function AddTutorForm() {
                 <option value="Both">Both</option>
               </select>
             </div>
+
             {error && <p className="text-sm text-red-500">{error}</p>}
             {success && <p className="text-sm text-green-600">{success}</p>}
 
             <Button type="submit" className="w-full" disabled={loading}>
-              {loading ? "Submitting..." : "Add Tutor"}
+              {loading ? (
+                <>
+                  <LoaderCircle className="mr-2 h-4 w-4 animate-spin" />
+                  Submitting...
+                </>
+              ) : (
+                "Add Tutor"
+              )}
             </Button>
-
           </form>
         </CardContent>
       </Card>

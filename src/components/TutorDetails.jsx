@@ -1,11 +1,14 @@
+
 "use client";
 
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import toast from "react-hot-toast";
+import { LoaderCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import LoadingSpinner from "./LoadingSpinner";
 import { createBooking, tutorDetails } from "@/lib/api";
 import { fetchWithAutoRefresh } from "@/lib/auth-token";
 import { useSession } from "@/lib/auth-client";
@@ -41,6 +44,7 @@ export default function TutorDetailsPage({ tutorId }) {
 
         fetchTutor();
     }, [tutorId, isPending]);
+
     const isBeforeStartDate = () => {
         if (!tutor?.sessionStartDate) return false;
 
@@ -89,7 +93,6 @@ export default function TutorDetailsPage({ tutorId }) {
 
         try {
             setSubmitting(true);
-            //   const token = await getAuthToken();
 
             const payload = {
                 tutorId: tutor._id,
@@ -103,6 +106,7 @@ export default function TutorDetailsPage({ tutorId }) {
             const res = await fetchWithAutoRefresh((token) =>
                 createBooking(payload, token)
             );
+
             setTutor((prev) => ({
                 ...prev,
                 totalSlot:
@@ -122,8 +126,8 @@ export default function TutorDetailsPage({ tutorId }) {
         }
     };
 
-    if (loading) {
-        return <p className="text-center py-10">Loading tutor details...</p>;
+    if (loading || isPending) {
+        return <LoadingSpinner text="Loading tutor details..." />;
     }
 
     if (!tutor) {
@@ -136,13 +140,14 @@ export default function TutorDetailsPage({ tutorId }) {
         <div className="max-w-6xl mx-auto px-4 py-12">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-start">
                 {/* Tutor Image */}
-                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl">          <Image
-                    src={tutor.photo}
-                    alt={tutor.tutorName}
-                    fill
-                    className="object-cover"
-                    priority
-                />
+                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl">
+                    <Image
+                        src={tutor.photo}
+                        alt={tutor.tutorName}
+                        fill
+                        className="object-cover"
+                        priority
+                    />
                 </div>
 
                 {/* Tutor Information */}
@@ -295,12 +300,20 @@ export default function TutorDetailsPage({ tutorId }) {
                                 >
                                     Cancel
                                 </Button>
+
                                 <Button
                                     type="submit"
                                     disabled={submitting}
                                     className="bg-blue-800 hover:bg-blue-600"
                                 >
-                                    {submitting ? "Booking..." : "Confirm Booking"}
+                                    {submitting ? (
+                                        <>
+                                            <LoaderCircle className="mr-2 h-4 w-4 animate-spin" />
+                                            Booking...
+                                        </>
+                                    ) : (
+                                        "Confirm Booking"
+                                    )}
                                 </Button>
                             </div>
                         </form>

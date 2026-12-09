@@ -3,6 +3,7 @@
 
 import { useEffect, useState } from "react";
 import TutorCard from "./TutorCard";
+import LoadingSpinner from "./LoadingSpinner";
 
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -119,9 +120,7 @@ export default function TutorFilters() {
 
       {/* Results */}
       {loading ? (
-        <p className="text-center py-10 text-muted-foreground">
-          Loading tutors...
-        </p>
+        <LoadingSpinner text="Loading tutors..." />
       ) : error ? (
         <Card className="border-destructive">
           <CardContent className="pt-6">
