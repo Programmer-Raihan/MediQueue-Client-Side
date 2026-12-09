@@ -1,86 +1,139 @@
-import Link from 'next/link'
-import React from 'react'
-import { FaFacebook, FaInstagramSquare, FaLinkedin } from 'react-icons/fa'
-import { FaSquareXTwitter } from 'react-icons/fa6'
+import Link from "next/link";
+import {
+  FaFacebook,
+  FaInstagramSquare,
+  FaLinkedin,
+} from "react-icons/fa";
+import { FaSquareXTwitter } from "react-icons/fa6";
 
 export default function Footer() {
-    return (
-        <div className='bg-blue-900'>
-            <footer className='text-white max-w-7xl mx-auto flex justify-between gap-10 py-10'>
+  return (
+    <footer className="bg-blue-900 text-white">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-5 py-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-3 lg:px-8">
 
-                {/* Tutor services links */}
-                <div>
-                    <p className='font-bold text-xl mb-5'> tutor services</p>
-                    <ul className='space-y-2'>
-                        <li><Link href="/tutors">Browse tutors
+        {/* Tutor Services */}
+        <div>
+          <h3 className="mb-5 text-lg font-bold">
+            Tutor Services
+          </h3>
 
-                        </Link>
-                        </li>
+          <ul className="space-y-3 text-sm text-white/80">
+            <li>
+              <Link
+                href="/tutors"
+                className="transition-colors hover:text-white"
+              >
+                Browse Tutors
+              </Link>
+            </li>
 
-                        <li>
-                            <Link href="/add-tutor">
-                                Become a tutor
-                            </Link>
-                        </li>
+            <li>
+              <Link
+                href="/add-tutor"
+                className="transition-colors hover:text-white"
+              >
+                Become a Tutor
+              </Link>
+            </li>
 
-                        <li>
-                            <Link href="/sessions">
-                                My booked sessions
-                            </Link>
-                        </li>
-                        <li>
-                            <Link href="/booked-sessions">
-
-                                My booked sessions
-                            </Link>
-                        </li>
-                    </ul>
-
-                </div>
-                {/* Contact information */}
-                <div>
-                    <p className='font-bold text-xl  mb-5'>Contact</p>
-                    <ul className='space-y-2'>
-
-                        <li>Email: medique@gmail.com</li>
-                        <li>Phone: +88 01888999111</li>
-                        <li>Location: Banani, Dhaka, Bangladesh</li>
-                    </ul>
-                </div>
-
-                {/* Social links */}
-                <div>
-                    <p className='font-bold text-xl  mb-5'>Social</p>
-                    <ul className=' text-2xl flex  space-x-2'>
-
-                        <li>
-                            <Link href="/twitter.com"><FaSquareXTwitter />
-
-
-
-                            </Link>
-                        </li>
-                        <li>
-                            <Link href="/facbook.com"><FaFacebook />
-                            </Link>
-
-                        </li>
-                        <li>
-                            <Link href="/instagram.xom"><FaInstagramSquare />
-
-
-                            </Link>
-                        </li>
-                        <li>
-
-                            <Link href="/linkedin.com"><FaLinkedin />
-                            </Link>
-                        </li>
-
-                    </ul>
-                </div>
-            </footer>
-            <p className='text-white/70 text-center'>&copy; 2026 MediQueue. All rights reserved.</p>
+            <li>
+              <Link
+                href="/my-booked-sessions"
+                className="transition-colors hover:text-white"
+              >
+                My Booked Sessions
+              </Link>
+            </li>
+          </ul>
         </div>
-    )
+
+        {/* Contact */}
+        <div>
+          <h3 className="mb-5 text-lg font-bold">
+            Contact
+          </h3>
+
+          <ul className="space-y-3 break-words text-sm text-white/80">
+            <li>
+              Email:{" "}
+              <a
+                href="mailto:medique@gmail.com"
+                className="hover:text-white"
+              >
+                medique@gmail.com
+              </a>
+            </li>
+
+            <li>
+              Phone:{" "}
+              <a
+                href="tel:+8801888999111"
+                className="hover:text-white"
+              >
+                +88 01888999111
+              </a>
+            </li>
+
+            <li>
+              Location: Banani, Dhaka, Bangladesh
+            </li>
+          </ul>
+        </div>
+
+        {/* Social */}
+        <div>
+          <h3 className="mb-5 text-lg font-bold">
+            Social Media
+          </h3>
+
+          <div className="flex items-center gap-4 text-2xl">
+            <a
+              href="https://x.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="X"
+              className="transition-colors hover:text-blue-300"
+            >
+              <FaSquareXTwitter />
+            </a>
+
+            <a
+              href="https://facebook.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Facebook"
+              className="transition-colors hover:text-blue-300"
+            >
+              <FaFacebook />
+            </a>
+
+            <a
+              href="https://instagram.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram"
+              className="transition-colors hover:text-blue-300"
+            >
+              <FaInstagramSquare />
+            </a>
+
+            <a
+              href="https://linkedin.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              className="transition-colors hover:text-blue-300"
+            >
+              <FaLinkedin />
+            </a>
+          </div>
+        </div>
+      </div>
+
+      {/* Copyright */}
+      <div className="border-t border-white/20 px-4 py-5 text-center text-sm text-white/70">
+        © 2026 MediQueue. All rights reserved.
+      </div>
+    </footer>
+  );
 }

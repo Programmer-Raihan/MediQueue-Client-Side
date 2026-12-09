@@ -1,8 +1,6 @@
-import React from 'react';
-import { featuredTutors } from '@/lib/api';
-import TutorFilters from './TutorFilters';
-
-
+import React from "react";
+import { featuredTutors } from "@/lib/api";
+import TutorCard from "./TutorCard";
 
 export default async function FeaturedTutors() {
   const tutors = await featuredTutors();
@@ -17,7 +15,11 @@ export default async function FeaturedTutors() {
         Explore our top 6 tutors
       </p>
 
-      <TutorFilters tutors={tutors}/>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {tutors.map((tutor) => (
+          <TutorCard key={tutor._id} tutor={tutor} />
+        ))}
+      </div>
     </section>
   );
 }

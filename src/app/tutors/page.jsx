@@ -2,6 +2,9 @@ import React from 'react';
 import { fetchTutors } from '@/lib/api';
 import TutorFilters from '@/components/TutorFilters';
 
+export const metadata = {
+  title: "Tutors",
+};
 export default async function TutorPage() {
   const tutors = await fetchTutors();
 
