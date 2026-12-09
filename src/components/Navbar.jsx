@@ -1,14 +1,18 @@
+
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 import {
   GraduationCap,
   Menu,
   X,
   ChevronDown,
+  Sun,
+  Moon,
 } from "lucide-react";
+import { useTheme } from "next-themes";
 import { authClient, useSession } from "@/lib/auth-client";
 import toast from "react-hot-toast";
 import Image from "next/image";
@@ -16,18 +20,41 @@ import { clearAuthToken } from "@/lib/auth-token";
 
 export default function Navbar() {
   const router = useRouter();
+  const pathname = usePathname();
+  const { theme, setTheme } = useTheme();
 
   const { data: session, isPending, refetch } = useSession();
 
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isProfileOpen, setIsProfileOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const user = session?.user;
+
+  const toggleTheme = () => {
+    setTheme(theme === "dark" ? "light" : "dark");
+  };
 
   const closeMenu = () => {
     setIsMenuOpen(false);
     setIsProfileOpen(false);
   };
+
+  const isActive = (href) => {
+    if (href === "/") return pathname === "/";
+    return pathname === href || pathname.startsWith(`${href}/`);
+  };
+
+  const getNavLink = (href) =>
+    `rounded-md px-3 py-2 text-sm font-medium transition-colors ${
+      isActive(href)
+        ? "bg-blue-600 text-white hover:bg-blue-700"
+        : "text-foreground/80 hover:bg-accent hover:text-primary"
+    }`;
 
   const handleLogout = async () => {
     try {
@@ -56,8 +83,25 @@ export default function Navbar() {
   const outlineLink =
     "inline-flex h-10 items-center justify-center rounded-md border px-4 text-sm font-medium transition-colors hover:bg-accent";
 
-  const navLink =
-    "text-sm font-medium text-foreground/80 transition-colors hover:text-primary";
+  const themeButton = (
+    <button
+      type="button"
+      onClick={toggleTheme}
+      disabled={!mounted}
+      aria-label={
+        theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
+      }
+      title={theme === "dark" ? "Light mode" : "Dark mode"}
+      className="inline-flex h-10 w-10 items-center justify-center rounded-md border transition-colors hover:bg-accent disabled:opacity-50"
+    >
+      {mounted &&
+        (theme === "dark" ? (
+          <Sun size={19} />
+        ) : (
+          <Moon size={19} />
+        ))}
+    </button>
+  );
 
   const profileMenu = (
     <div className="relative">
@@ -66,7 +110,9 @@ export default function Navbar() {
         onClick={() => setIsProfileOpen(!isProfileOpen)}
         aria-label="Open profile menu"
         aria-expanded={isProfileOpen}
-        className="flex items-center gap-2 rounded-full p-1 transition-colors hover:bg-accent"
+        className={`flex items-center gap-2 rounded-full p-1 transition-colors hover:bg-accent ${
+          isActive("/profile") ? "ring-2 ring-blue-600" : ""
+        }`}
       >
         {user?.image ? (
           <Image
@@ -90,7 +136,11 @@ export default function Navbar() {
           <Link
             href="/profile"
             onClick={closeMenu}
-            className="block rounded-md px-3 py-2 text-sm transition-colors hover:bg-accent"
+            className={`block rounded-md px-3 py-2 text-sm transition-colors ${
+              isActive("/profile")
+                ? "bg-blue-600 text-white"
+                : "hover:bg-accent"
+            }`}
           >
             Profile
           </Link>
@@ -126,32 +176,45 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden items-center gap-4 lg:flex xl:gap-5">
-            <Link href="/" className={navLink}>
+          <div className="hidden items-center gap-2 lg:flex xl:gap-3">
+            <Link href="/" className={getNavLink("/")}>
               Home
             </Link>
 
-            <Link href="/tutors" className={navLink}>
+            <Link href="/tutors" className={getNavLink("/tutors")}>
               Tutors
             </Link>
 
+            {!isPending && user && (
+              <>
+                <Link
+                  href="/add-tutor"
+                  className={getNavLink("/add-tutor")}
+                >
+                  Add Tutor
+                </Link>
+
+                <Link
+                  href="/my-tutors"
+                  className={getNavLink("/my-tutors")}
+                >
+                  My Tutors
+                </Link>
+
+                <Link
+                  href="/my-booked-sessions"
+                  className={getNavLink("/my-booked-sessions")}
+                >
+                  My Booked Sessions
+                </Link>
+              </>
+            )}
+
+            {themeButton}
+
             {!isPending && (
               user ? (
-                <>
-                  <Link href="/add-tutor" className={navLink}>
-                    Add Tutor
-                  </Link>
-
-                  <Link href="/my-tutors" className={navLink}>
-                    My Tutors
-                  </Link>
-
-                  <Link href="/my-booked-sessions" className={navLink}>
-                    My Booked Sessions
-                  </Link>
-
-                  {profileMenu}
-                </>
+                profileMenu
               ) : (
                 <div className="flex items-center gap-2">
                   <Link href="/login" className={outlineLink}>
@@ -166,17 +229,21 @@ export default function Navbar() {
             )}
           </div>
 
-          {/* Mobile Menu Button */}
-          <button
-            type="button"
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-            aria-label={isMenuOpen ? "Close menu" : "Open menu"}
-            aria-expanded={isMenuOpen}
-            aria-controls="mobile-navigation"
-            className="rounded-md p-2 transition-colors hover:bg-accent lg:hidden"
-          >
-            {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
+          {/* Mobile Actions */}
+          <div className="flex items-center gap-2 lg:hidden">
+            {themeButton}
+
+            <button
+              type="button"
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+              aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={isMenuOpen}
+              aria-controls="mobile-navigation"
+              className="rounded-md p-2 transition-colors hover:bg-accent"
+            >
+              {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            </button>
+          </div>
         </div>
 
         {/* Mobile Navigation */}
@@ -188,7 +255,7 @@ export default function Navbar() {
             <Link
               href="/"
               onClick={closeMenu}
-              className="rounded-md px-3 py-2.5 text-sm font-medium hover:bg-accent"
+              className={getNavLink("/")}
             >
               Home
             </Link>
@@ -196,7 +263,7 @@ export default function Navbar() {
             <Link
               href="/tutors"
               onClick={closeMenu}
-              className="rounded-md px-3 py-2.5 text-sm font-medium hover:bg-accent"
+              className={getNavLink("/tutors")}
             >
               Tutors
             </Link>
@@ -207,7 +274,7 @@ export default function Navbar() {
                   <Link
                     href="/add-tutor"
                     onClick={closeMenu}
-                    className="rounded-md px-3 py-2.5 text-sm font-medium hover:bg-accent"
+                    className={getNavLink("/add-tutor")}
                   >
                     Add Tutor
                   </Link>
@@ -215,7 +282,7 @@ export default function Navbar() {
                   <Link
                     href="/my-tutors"
                     onClick={closeMenu}
-                    className="rounded-md px-3 py-2.5 text-sm font-medium hover:bg-accent"
+                    className={getNavLink("/my-tutors")}
                   >
                     My Tutors
                   </Link>
@@ -223,7 +290,7 @@ export default function Navbar() {
                   <Link
                     href="/my-booked-sessions"
                     onClick={closeMenu}
-                    className="rounded-md px-3 py-2.5 text-sm font-medium hover:bg-accent"
+                    className={getNavLink("/my-booked-sessions")}
                   >
                     My Booked Sessions
                   </Link>
@@ -233,7 +300,11 @@ export default function Navbar() {
                   <Link
                     href="/profile"
                     onClick={closeMenu}
-                    className="flex items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium hover:bg-accent"
+                    className={`flex items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium transition-colors ${
+                      isActive("/profile")
+                        ? "bg-blue-600 text-white"
+                        : "hover:bg-accent"
+                    }`}
                   >
                     {user?.image ? (
                       <Image

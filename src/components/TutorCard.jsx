@@ -40,8 +40,10 @@ export default function TutorCard({ tutor }) {
 
 
       <CardFooter>
-        <Button asChild className="w-full bg-blue-800 hover:bg-blue-600">
-          <Link href={`/tutors/${tutor._id}`}>
+        <Button
+          asChild
+          className="w-full bg-blue-800 text-white hover:bg-blue-600 dark:text-white"
+        >          <Link href={`/tutors/${tutor._id}`}>
             Book Session
           </Link>
         </Button>

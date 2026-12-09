@@ -16,14 +16,14 @@ const slides = [
     image: "/images/image1.jpg",
     title: "Find the Right Tutor",
     text: "Book Session",
-    link: "/session",
+    link: "/tutors",
     description: "Connect with experienced tutors and learn at your own pace.",
   },
   {
     image: "/images/image2.jpg",
     title: "Learn Without Limits",
     text: "Explore courses",
-    link: "/courses",
+    link: "/tutors",
     description: "Explore different subjects and improve your skills.",
   },
   {

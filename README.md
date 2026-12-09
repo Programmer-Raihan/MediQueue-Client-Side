@@ -1,36 +1,43 @@
-<!-- This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# MediQueue – Tutor Booking System
 
-## Getting Started
+MediQueue is a tutor booking platform that helps students discover experienced tutors, explore available learning opportunities, and book tutoring sessions conveniently. It provides an organized way to manage tutor listings and booked sessions.
 
-First, run the development server:
+## Live Website
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+<!-- 🔗 **Live Site:** [Website URL] -->
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Features
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+- **User Authentication:** Register and log in using email and password or Google authentication.
+- **Tutor Discovery:** Browse available tutors with detailed information about their subjects, fees, experience, and availability.
+- **Search & Filter:** Search tutors by name and filter listings by registration date.
+- **Tutor Management:** Add, update, and delete tutor profiles.
+- **Session Booking:** Book available tutoring sessions with automatic slot availability management.
+- **Booking Management:** View booked sessions and cancel bookings when necessary.
+- **User Profile:** View and update profile information, including name and profile picture.
+- **Responsive Design:** Access the platform from desktop, tablet, and mobile devices.
+- **Dark & Light Theme:** Switch between light and dark appearance modes.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Technologies Used
 
-## Learn More
+### Frontend
+- Next.js
+- React
+- Tailwind CSS
+- shadcn/ui
+- Lucide React
+- Better Auth
 
-To learn more about Next.js, take a look at the following resources:
+### Backend
+- Node.js
+- Express.js
+- MongoDB
+- JSON Web Token (JWT)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Future Improvements
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details. -->
+- Online payment integration.
+- Tutor reviews and ratings.
+- Advanced booking calendar.
+- Email notifications for booking updates.

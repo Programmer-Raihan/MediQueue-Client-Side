@@ -1,7 +1,9 @@
+
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import ThemeProvider from "@/components/ThemeProvider";
 import { Toaster } from "react-hot-toast";
 
 const geistSans = Geist({
@@ -16,26 +18,29 @@ const geistMono = Geist_Mono({
 
 export const metadata = {
   title: "MediQueue",
-  description: "Discover experienced tutors, book learning sessions, and manage your tutoring journey with MediQueue.",
+  description:
+    "Discover experienced tutors, book learning sessions, and manage your tutoring journey with MediQueue.",
 };
 
 export default function RootLayout({ children }) {
-
   return (
-    <html suppressHydrationWarning
+    <html
+      suppressHydrationWarning
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
-        <Navbar />
-        <main className="flex-1">
+        
+        <ThemeProvider>
+          <Navbar />
 
-          {children}
-          <Toaster position="top-right" richColors />
+          <main className="flex-1">
+            {children}
+          </main>
 
-        </main>
-        <Toaster />
-        <Footer />
+          <Toaster position="top-right" />
+
+          <Footer />
+        </ThemeProvider>
       </body>
     </html>
   );
