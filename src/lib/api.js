@@ -6,12 +6,10 @@ export const fetchTutors = async () => {
 }
 
 export const featuredTutors = async () => {
-
-  const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/featuredtutors`)
+  const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/featuredTutors`)
   const data = await res.json()
   return data || [];
 }
-
 export const tutorDetails = async (id, token) => {
   const res = await fetch(
     `${process.env.NEXT_PUBLIC_API_URL}/tutors/${id}`,
@@ -110,7 +108,6 @@ export const getMyTutors = async (token) => {
 
   return data;
 };
-
 
 export const updateTutor = async (tutorId, tutorData, token) => {
   const res = await fetch(

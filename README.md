@@ -4,7 +4,6 @@ MediQueue is a tutor booking platform that helps students discover experienced t
 
 ## Live Website
 
-<!-- 🔗 **Live Site:** [Website URL] -->
 
 ## Features
 
